@@ -1,79 +1,48 @@
 "use strict"
-const PIXELS_PER_METER = 10
-const gravity = 9.8;
-
-let simulation;
-
-let itemsArray = []
-
-let pumpkinImg;
-let bowlingBallImg;
-
-let pumpkin;
-let bowlingBall;
-
-const gui = new lil.GUI()
-
-//Starting values
-const params = {
-  initialVelocity: 15,
-  launchAngle: 40,
-  airResistance: false,
-  item: pumpkin
-}
-
+let x =130
+let z =-1
+let push=true
+let standing;
+let pushing;
+let force = 100
 async function setup() {
   createCanvas(800, 600);
-  
-  //Load in the images
-  pumpkinImg = await loadImage("Assets/pumpkin.png")
-  pumpkinImg.resize(60, 60)
-
-  bowlingBallImg = await loadImage("Assets/Bowling Ball.png")
-  pumpkinImg.resize(50, 50)
-
-  //Add in the possible launch items
-  pumpkin = new Item("Pumpkin", 6, 60, 60, 0, height - 30, pumpkinImg)
-  bowlingBall = new Item("Bowling Ball", 5, 50, 50, 0, height - 30, bowlingBallImg)
-  
-  itemsArray.push(pumpkin, bowlingBall)
-
-  let conditionsFolder = gui.addFolder("Conditions")
-  conditionsFolder.add(params, "initialVelocity", 0, 20, 0.5).name("Initial Velocity")
-  conditionsFolder.add(params, "launchAngle", 0, 90, 5).name("Launch Angle (degrees)")
-  conditionsFolder.add(params, "airResistance").name("Air Resistance")
-
-  let itemsFolder = gui.addFolder("Select Item")
-  itemsFolder.add(params, "item", itemsArray.map(item => item.name)).name("Items")
-
-  simulation = new KinematicsSimulation(params.initialVelocity, params.launchAngle);
+  standing = await loadImage(`istockphoto-2022468311-612x612-removebg-preview.png`);
+  standing.resize(230,0)
+  pushing = await loadImage(`illustration-and-icon-stick-figure-pushing-free-vector-removebg-preview (1) (3).png`);
+    pushing.resize(150,0)
 }
-
 function draw() {
-  frameRate(30)
-  background(220)
-
-  //Draw the ground
-  noStroke()
-  fill(0, 255, 0)
-  rect(0, height - 30, width, 30)
-
-  //Update and display the item
-  if (simulation.currentItem !== null) {
-    simulation.update()
+  background(0, 190, 220);
+  if (z===1){//This is the on/off switch for simulation the number here does not really matter
+  x=x+1
+  image(pushing,x-150,390)//all the x values are binded to x so that i dont have to move each piece iduvidually wen the box gets pushed
   }
-  
+   else{
+     image(standing,x-160,300) 
+   } 
+  noStroke();
+  fill(170, 91, 1);
+  rect(0, 500, 800, 100);
+  fill(192, 192, 192);
+  rect(x, 400, 100, 100);
+  fill(0)
+  stroke(0)
+  if (obj.showForces){
+      noStroke()
+      text(obj.mass+"kg",x+30,450)//shows the mass on the box
+      text(obj.pushForce+"N",x+120,445)//shows the force pushing on the box
+    stroke(0)
+    strokeWeight(2)
+      line(x+110,450,x+160,450)
+      triangle(x+160,440,x+160,460,x+180,450)
+  }
+if (obj.showAcceleration){
+  fill(255,255,255)
+  rect(0,550,200,600)
+  strokeWeight(2)
 }
-
-//Quick spacebar test
-function keyPressed() {
-  if (key === ' ') {
-    simulation.selectedItem = pumpkin
-    simulation.launch()
-  }
-
-  if (key === 'Enter') {
-    simulation.selectedItem = bowlingBall
-    simulation.launch()
+  if(x>670){
+    x=x-540
   }
 }
