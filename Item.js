@@ -1,3 +1,4 @@
+//Item class for kinematics simulation
 "use strict"
 
 class Item {
@@ -12,8 +13,9 @@ class Item {
 
     //Velocity and acceleration, in meters
     this.velocity = createVector(0, 0)
+    this.totalVelocity = sqrt(pow(this.velocity.x, 2) + pow(this.velocity.y, 2))
 
-    this.acceleration = createVector(0, 9.8)
+    this.acceleration = createVector(0, 0)
 
     //Store all past positions
     this.trail = []
@@ -22,8 +24,12 @@ class Item {
     
     this.isLaunched = false
     this.onGround = false
-    
+
+    //Store where the item started to calculate the distance it travelled accurately
+    this.spawnX = 0
+      
     this.distanceTravelled = 0
+    this.displayDistance = false
   }
 
   display() {
@@ -38,14 +44,39 @@ class Item {
     endShape()
     
     imageMode(CENTER)
-
+    textAlign(CENTER)
+    fill(255, 0, 0)
+    //If the object has landed and another item hasn't been launched yet, display its distance
+    if (this.displayDistance) {
+      fill(200, 0, 0)
+      textSize(18)
+      
+      text(`Distance: ${this.distanceTravelled} meters`, min(this.position.x - this.width/2, width - 100), this.position.y - this.height)
+    }
+    
     image(this.image, this.position.x, this.position.y, this.width, this.height)
   }
 
-  updatePosition() {
+  updatePosition(airResistance) {
     if (!this.isLaunched || this.onGround) {
       return
     }
+
+    let dragForceX = 0
+    let dragForceY = 0
+    
+    if (airResistance) {
+      //Calculate drag force using a simplified equation with a drag coefficient of 0.02
+      let dragForce = 0.02 * pow(this.totalVelocity, 2)
+      dragForceX = (this.velocity.x/this.totalVelocity) * dragForce * -1
+      dragForceY = (this.velocity.y/this.totalVelocity) * dragForce * -1
+    }
+    
+    let gravityForce = gravity * this.mass
+
+    //Update acceleration using forces
+    this.acceleration.x = dragForceX/this.mass
+    this.acceleration.y = (dragForceY + gravityForce)/this.mass
     
     //Store the number of seconds that have passed
     let dtSeconds = deltaTime/1000
@@ -54,6 +85,8 @@ class Item {
     this.velocity.x += this.acceleration.x * dtSeconds
     this.velocity.y += this.acceleration.y * dtSeconds
 
+    this.totalVelocity = sqrt(pow(this.velocity.x, 2) + pow(this.velocity.y, 2))
+
     //Update position
     this.position.x += this.velocity.x * PIXELS_PER_METER * dtSeconds
     this.position.y += this.velocity.y * PIXELS_PER_METER * dtSeconds
@@ -61,15 +94,15 @@ class Item {
     //Add current position to trail
     this.trail.push(this.position.copy())
     
-    if (this.position.y >= height - 30 && this.velocity.y > 0) {
-      this.position.y = height - 30
+    if (this.position.y >= height - 20 && this.velocity.y > 0) {
+      this.position.y = height - 20
       this.onGround = true
-      this.distanceTravelled = this.position.x/PIXELS_PER_METER
+
+      //Account for where it started at the edge of the barrel of the cannon to measure distance more accurately
+      this.distanceTravelled = nf((this.position.x - this.spawnX)/PIXELS_PER_METER, 0, 2)
+
+      this.displayDistance = true
     }
   }
 
-  applyForce(force) {
-    this.acceleration.x += force.x/this.mass
-    this.acceleration.y += force.y/this.mass
-  }
 }

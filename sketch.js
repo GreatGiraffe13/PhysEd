@@ -28,7 +28,7 @@ let simulation;
 
 let itemsArray = []
 
-let bg, pumpkinImg, bowlingBallImg, pianoImg;
+let bg, pumpkinImg, bowlingBallImg, pianoImg, cannonImg;
 
 let pumpkin, bowlingBall, piano;
 
@@ -58,6 +58,9 @@ async function setup() {
   personPushingImg.resize(150, 120)
   standingPersonImg.resize(225, 225)
 
+  cannonImg = await loadImage("Assets/Cannon.png")
+  cannonImg.resize(150, 150)
+  
   pumpkinImg = await loadImage("Assets/pumpkin.png")
   pumpkinImg.resize(20, 20)
 
@@ -82,7 +85,7 @@ async function setup() {
   launchButton = createButton("Launch")
   launchButton.style("background-color", "red")
   launchButton.parent(container)
-  launchButton.position(100, 100)
+  launchButton.position(10, 100)
   launchButton.size(100, 50)
   launchButton.mousePressed(() => simulation.launch())
 
@@ -128,7 +131,7 @@ function setupKinematicsGUI() {
 
   let conditionsFolder = kinematicsGUI.addFolder("Conditions")
   conditionsFolder.add(kinematicsParams, "initialVelocity", 10, 25, 0.5).name("Initial Velocity")
-  conditionsFolder.add(kinematicsParams, "launchAngle", 0, 90, 5).name("Launch Angle (degrees)")
+  conditionsFolder.add(kinematicsParams, "launchAngle", 5, 85, 5).name("Launch Angle (degrees)")
   conditionsFolder.add(kinematicsParams, "airResistance").name("Air Resistance")
 
   let itemsFolder = kinematicsGUI.addFolder("Select Item")
@@ -250,10 +253,15 @@ function drawKinematics() {
   //background
   image(bg, width/2, height/2, width, height)
 
+  //Display cannon and launch history
+  simulation.displayCannon()
+  simulation.displayLaunchHistory()
+  
   //update and display current item
   if (simulation.currentItem) {
     simulation.update()
   }
+  
 }
 
 function mousePressed() {
