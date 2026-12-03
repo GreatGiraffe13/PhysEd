@@ -1,0 +1,9 @@
+if (obj.showAcceleration){
+  fill(255,255,255)
+  rect(0,550,200,600)
+  noStroke()
+  fill(0)
+  textSize(40)
+  text(round(forcesAcceleration.x,2)+"m/s²" ,80,585)
+  textSize(12)
+}
