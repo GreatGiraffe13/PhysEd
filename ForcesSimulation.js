@@ -56,9 +56,17 @@ class ForcesSimulation {
         this.position.y = 500 - this.position.x * tan(obj.angle);
       }
 
-      // Wrap back to the start of the ground/hill
+      // Wrap back to the start of the ground/hill if at end or to end if at start
       if (this.position.x > width) {
         this.position.set(0, 500);
+      }
+      if (this.position.x < 0) {
+        if (this.angle === 0) {
+          this.position.set(width, 500)
+        }
+        else {
+          this.position.set(width, 500 - width * tan(obj.angle))
+        }
       }     
     }
 
@@ -147,13 +155,18 @@ class ForcesSimulation {
     //Display acceleration if selected (horizontal acceleration if on angle)
     if (z === 1 && obj.showAcceleration) {
       let displayAccel = obj.angle === 0 ? this.acceleration.x : this.acceleration.mag();
+
+      if (this.acceleration.x < 0) {
+        displayAccel *= -1
+      }
+      
       noStroke();
       fill(255, 255, 255);
-      rect(width - 400, 550, 400, 50);
+      rect(width - 450, 550, 450, 50);
       fill(0);
       textSize(40);
       textAlign(LEFT);
-      text("Acceleration: " + round(displayAccel, 2) + "m/s²", width - 385, 585);
+      text("Acceleration: " + round(displayAccel, 2) + "m/s²", width - 435, 585);
       textSize(12);
     }
     

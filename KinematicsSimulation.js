@@ -49,6 +49,25 @@ class KinematicsSimulation {
     image(cannonImg, 0, 0)
     pop()
   }
+
+  //Display x and y velocities if chosen
+  displayVelocity() {
+    circle(width - 500, 170, 10)
+    
+    if (this.currentItem) {
+      strokeWeight(2)
+      //Change size of lines depending on velocity
+      line(width - 500, 170, width - 500 + this.currentItem.velocity.x * 4, 170)
+      line(width - 500, 170, width - 500, 170 + this.currentItem.velocity.y * 4)
+
+      textAlign(LEFT)
+      textSize(16)
+      textStyle(NORMAL)
+      text(`Vx = ${nf(this.currentItem.velocity.x, 0, 2)} m/s`, width - 375, 175)
+      //Actual y veloicty fipped since coordinate system is flipped
+      text(`Vy = ${nf(-this.currentItem.velocity.y, 0, 2)} m/s`, width - 375, 200)
+    }
+  }
   
   launch() {  
     if (this.selectedItem === null) {

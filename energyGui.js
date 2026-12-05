@@ -20,6 +20,7 @@ function setupEnergyGUI() {
       energyParams.showEnergy = true
       energyParams.showSpeed = true
       energyParams.resetSim()
+      updateEnergyGUI()
     },
     Demo2: function() {
       energyParams.initialHeight = 5
@@ -27,6 +28,7 @@ function setupEnergyGUI() {
       energyParams.showEnergy = true
       energyParams.showSpeed = true
       energyParams.resetSim()
+      updateEnergyGUI()
     },
     Demo3: function() {
       energyParams.initialHeight = 20
@@ -34,6 +36,7 @@ function setupEnergyGUI() {
       energyParams.showEnergy = true
       energyParams.showSpeed = true
       energyParams.resetSim()
+      updateEnergyGUI()
     },
     Demo4: function() {
       energyParams.initialHeight = 5
@@ -41,6 +44,7 @@ function setupEnergyGUI() {
       energyParams.showEnergy = true
       energyParams.showSpeed = true
       energyParams.resetSim()
+      updateEnergyGUI()
     },
 }
   energyGUI.add(energyParams, "initialHeight", 5, 20, 1).name("Starting Height (m)").onChange(() => cart.reset())
@@ -53,4 +57,10 @@ function setupEnergyGUI() {
     energyGUI.add(energyParams, "Demo2").name("Demo 2 - Initial Height = 5, Initial Speed = 8")
     energyGUI.add(energyParams, "Demo3").name("Demo 3 - Initial Height = 20, Initial Speed = 4")
     energyGUI.add(energyParams, "Demo4").name("Demo 4 - Initial Height = 5, Initial Speed = 4")
+}
+
+function updateEnergyGUI() {
+  for (let controller of energyGUI.controllersRecursive()) {
+        controller.updateDisplay()
+      }
 }
