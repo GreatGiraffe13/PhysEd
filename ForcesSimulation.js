@@ -4,7 +4,7 @@ class ForcesSimulation {
     this.position = createVector(130, 500)
     this.velocity = createVector(0, 0)
     this.acceleration = createVector(0, 0)
-    this.pixelsPerMeter = 18
+    
   }
 
   //Reset the simulation to default fields and pause
@@ -57,7 +57,7 @@ class ForcesSimulation {
         this.velocity.x += this.acceleration.x * dt
         this.velocity.y += this.acceleration.y * dt
 
-        this.position.x += this.velocity.x * this.pixelsPerMeter * dt;
+        this.position.x += this.velocity.x * PIXELS_PER_METER * dt;
         this.position.y = 500 - this.position.x * tan(obj.angle);
       }
 
