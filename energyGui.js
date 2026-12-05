@@ -1,9 +1,9 @@
 "use strict"
-
+//Set up the GUI for the energy simulation
 function setupEnergyGUI() {
   energyGUI = new lil.GUI()
   energyParams = {
-	initialHeight: 15,
+	initialHeight: 15, 
     initialVelocity: 5,
     showEnergy: true,
     showSpeed: true,
@@ -59,6 +59,7 @@ function setupEnergyGUI() {
     energyGUI.add(energyParams, "Demo4").name("Demo 4 - Initial Height = 5, Initial Speed = 4")
 }
 
+//Update the GUI so users can see what the settings of the demo are
 function updateEnergyGUI() {
   for (let controller of energyGUI.controllersRecursive()) {
         controller.updateDisplay()

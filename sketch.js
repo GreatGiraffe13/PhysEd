@@ -1,7 +1,9 @@
 "use strict"
+//Set current screen to home and create list of possible screens
 let currentScreen = "Home";
 let menuItems = ["Home", "Forces", "Kinematics", "Energy"];
 
+//Simulation GUIs and parameters as well as the container for buttons
 let forcesGUI, obj, kinematicsGUI, kinematicsParams, energyGUI, energyParams;
 let container;
 
@@ -13,9 +15,9 @@ const PIXELS_PER_METER = 18
 const staticCoefficientOfFriction = 0.5
 const kineticCoefficientOfFriction = 0.3
 
-let z = -1
-let forcesSim;
-let personPushingImg, standingPersonImg;
+let z = -1 //Whether simulation is playing or paused
+let forcesSim 
+let personPushingImg, standingPersonImg
 
 //Kinematics Simuation Variables
 let launchButton;
@@ -31,7 +33,7 @@ let pumpkin, bowlingBall, piano, golfBall, cannonBall, yogaBall;
 //Energy Simulation Variables
 let cart, cartImg;
 
-const slopeEndX = 600
+const slopeEndX = 600 //End of sloped section of roller coaster track
 const groundY = 550
 
 async function setup() {
@@ -123,7 +125,8 @@ async function setup() {
 
 function draw() {
   background(240)
-  
+
+  //Call appropriate function depending on screen
   if (currentScreen === "Home") {
     drawHome();
   } else if (currentScreen === "Forces") {
@@ -264,14 +267,14 @@ function drawEnergy() {
   
   let startY = groundY - energyParams.initialHeight * PIXELS_PER_METER
   
-  // 1. Outer track casing =
+  // Outer track casing =
   strokeCap(ROUND);
   stroke(20);
   strokeWeight(40);
   line(0, startY, slopeEndX, groundY);
   line(slopeEndX, groundY, width, groundY);
 
-  // 2. Inner track rail 
+  //Inner track rail 
   stroke(120);
   strokeWeight(10);
   line(0, startY, slopeEndX, groundY);
@@ -292,6 +295,7 @@ function mousePressed() {
 
       currentScreen = menuItems[i];
 
+      //Display appropriate GUI and button according to screen
       if (currentScreen === "Forces") {
         forcesGUI.show()
         kinematicsGUI.hide()

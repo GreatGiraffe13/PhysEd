@@ -16,7 +16,7 @@ class Cart {
     this.initialVelocity = energyParams.initialVelocity
     this.speed = this.initialVelocity
     
-    //Calculate the two forms of energy the cart has at the start
+    //Calculate the two forms of energy the cart has at the start and total energy
     this.gravitationalPotentialEnergy = this.mass * gravity * energyParams.initialHeight
 
     this.kineticEnergy = 0.5 * this.mass * pow(this.initialVelocity, 2)
@@ -52,15 +52,17 @@ class Cart {
     //Track frame time (in seconds)
     let dt = deltaTime/1000
 
-    //If on the sloped track
+    //If on the sloped track, calculate how much to increase the cart's position by according to angle
     if (this.position.x < slopeEndX) {
       this.angle = this.slopeAngle
-      
+
+      //Use the law of conservation of mass to calculate the current kinetic energy and speed of the cart
       let currentHeight = max(0, (groundY - this.position.y)/PIXELS_PER_METER)
       this.gravitationalPotentialEnergy = this.mass * gravity * currentHeight;
       this.kineticEnergy = max(0, this.initialTotalEnergy - this.gravitationalPotentialEnergy);
       this.speed = sqrt((2 * this.kineticEnergy) / this.mass)
 
+      //Update position
       this.position.x += cos(this.angle) * this.speed * PIXELS_PER_METER * dt
       this.position.y += sin(this.angle) * this.speed * PIXELS_PER_METER * dt
 

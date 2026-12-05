@@ -30,12 +30,15 @@ class ForcesSimulation {
         //Use flat ground physics
         this.acceleration.x = calculateAcceleration(obj.pushForce, obj.mass, this.velocity.x, 0);
         this.acceleration.y = 0;
-
+    
         this.velocity.x += this.acceleration.x * dt;
+
+        //Make sure it doesn't decelerate on the flat ground
         if (this.velocity.x < 0) {
           this.velocity.x = 0;
         }
 
+        //Update x position and keep y on the ground
         this.position.x += this.velocity.x * this.pixelsPerMeter * dt;
         this.position.y = 500;
       }
@@ -44,11 +47,13 @@ class ForcesSimulation {
         //Use angled physics
         let speed = this.velocity.mag()
 
+        //Calculate and apply appropriate acceleration
         let accelMag = calculateAcceleration(obj.pushForce, obj.mass, speed, obj.angle);
 
         this.acceleration.x = accelMag * cos(obj.angle)
         this.acceleration.y = -accelMag * sin(obj.angle)
 
+        //Update velocity and position
         this.velocity.x += this.acceleration.x * dt
         this.velocity.y += this.acceleration.y * dt
 
@@ -116,7 +121,8 @@ class ForcesSimulation {
     //Show moving person
     if (z === 1) {
       image(personPushingImg, -150, -110)
-    
+
+      //Display forces affecting motion
       if (obj.showForces) {
         let speed = (obj.angle === 0 ? this.velocity.x : this.velocity.mag())
         let frictionForce = calculateFriction(obj.mass, speed, obj.angle);
@@ -129,7 +135,8 @@ class ForcesSimulation {
         //Display forces pushing box forward/backwards
         text("Fa: " + obj.pushForce + "N", 100, -75);
         text("Ff: " + nf(frictionForce, 0, 2) + "N", 0, -25);
-  
+
+        //If the slope is angled, show the force of gravity in the x direction
         if (obj.angle > 0) {
           let gravityParallel = obj.mass * gravity * sin(obj.angle);
           text("Fgx: " + nf(gravityParallel, 0, 2) + "N", 0, -10);
@@ -156,6 +163,7 @@ class ForcesSimulation {
     if (z === 1 && obj.showAcceleration) {
       let displayAccel = obj.angle === 0 ? this.acceleration.x : this.acceleration.mag();
 
+      //Check if object is accelerating in the negative direction
       if (this.acceleration.x < 0) {
         displayAccel *= -1
       }

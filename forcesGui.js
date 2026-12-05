@@ -1,5 +1,5 @@
 "use strict"
-
+//Set up GUI for forces simulation
 function setupForcesGUI() {
   forcesGUI = new lil.GUI({title:"Forces Simulation"});
   obj = {
@@ -74,6 +74,7 @@ function setupForcesGUI() {
   forcesGUI.add( obj, 'Demo5').name("Demo 5: Fa > Ffs + Fgx (on angle)")
 }
 
+//Update GUI so that user can see what demo values are
 function updateForcesGUI() {
   for (let controller of forcesGUI.controllersRecursive()) {
         controller.updateDisplay()

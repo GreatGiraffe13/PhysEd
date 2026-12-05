@@ -1,5 +1,5 @@
 "use strict"
-
+//Set up GUI for kinematics simulation
 function setupKinematicsGUI() {
   kinematicsGUI = new lil.GUI()
 
@@ -57,6 +57,7 @@ function setupKinematicsGUI() {
   demos.add( kinematicsParams, 'Demo4').name("Piano w/ Air Resistance")
 }
 
+//Update GUI so that users can see what the settings for the demos are
 function updateKinematicsGUI() {
   for (let controller of kinematicsGUI.controllersRecursive()) {
         controller.updateDisplay()

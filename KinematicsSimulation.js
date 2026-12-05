@@ -140,7 +140,7 @@ class KinematicsSimulation {
     line(10, 195, 260, 195)
 
     
-    //Show the most recent launches
+    //Show the 5 most recent launches
     for (let i = this.launchHistory.length - 1; i >= 0; i--) {
       if (this.launchHistory[i] !== null) {
         
