@@ -10,9 +10,11 @@ function setupForcesGUI() {
     angle: 0,
   	pushBox: function() {
         z *= -1 //Multiply by -1 so that it can toggle whether to play or pause
+      updateForcesGUI()
       },
     reset: function() {
       forcesSim.reset()
+      updateForcesGUI()
     },
     Demo1: function() {
       z = 1

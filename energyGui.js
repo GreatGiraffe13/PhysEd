@@ -9,10 +9,12 @@ function setupEnergyGUI() {
     showSpeed: true,
     togglePlay: function() {
       cart.isPlaying = !cart.isPlaying
+      updateEnergyGUI()
     },
     resetSim: function() {
     cart.isPlaying = false
     cart.reset()
+      updateEnergyGUI
     },
     Demo1: function() {
       energyParams.initialHeight = 20
