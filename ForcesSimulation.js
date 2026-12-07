@@ -39,7 +39,7 @@ class ForcesSimulation {
         }
 
         //Update x position and keep y on the ground
-        this.position.x += this.velocity.x * this.pixelsPerMeter * dt;
+        this.position.x += this.velocity.x * PIXELS_PER_METER * dt;
         this.position.y = 500;
       }
 
